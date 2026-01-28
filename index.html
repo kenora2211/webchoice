@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bình chọn đơn giản</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; }
+    .box { max-width: 400px; margin: 60px auto; background: #fff; padding: 20px; border-radius: 8px; }
+    h2 { text-align: center; }
+    button { margin-top: 10px; width: 100%; padding: 10px; }
+    .result { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Bạn thích lựa chọn nào?</h2>
+    <input type="radio" name="vote" value="A"> Lựa chọn A<br>
+    <input type="radio" name="vote" value="B"> Lựa chọn B<br>
+    <input type="radio" name="vote" value="C"> Lựa chọn C<br>
+
+    <button onclick="submitVote()">Gửi lựa chọn</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let votes = JSON.parse(localStorage.getItem('votes')) || {A:0, B:0, C:0};
+
+    function submitVote() {
+      let selected = document.querySelector('input[name="vote"]:checked');
+      if (!selected) {
+        alert('Hãy chọn một đáp án');
+        return;
+      }
+      votes[selected.value]++;
+      localStorage.setItem('votes', JSON.stringify(votes));
+      showResult();
+    }
+
+    function showResult() {
+      document.getElementById('result').innerHTML = `
+        <p>Kết quả hiện tại:</p>
+        A: ${votes.A} phiếu<br>
+        B: ${votes.B} phiếu<br>
+        C: ${votes.C} phiếu
+      `;
+    }
+
+    showResult();
+  </script>
+</body>
+</html>
